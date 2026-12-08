@@ -11,6 +11,7 @@ sys.path.insert(0, str(BASE))
 
 import streamlit as st  # noqa: E402
 
+from qcl.data.live import is_market_open  # noqa: E402
 from qcl.ui import audit, common, monitor, research, results, theme  # noqa: E402
 
 st.set_page_config(
@@ -25,6 +26,7 @@ theme.inject()
 PAGES = ["研究台", "盯盘", "结果", "审计"]
 
 common.ensure_demo_run()
+theme.brand(is_market_open())
 theme.hero()
 common.render_live()
 
