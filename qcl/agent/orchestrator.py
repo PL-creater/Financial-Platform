@@ -24,11 +24,11 @@ from .tools import Tools, ToolError
 RESEARCHER_PROMPT = """你是商品期货量化研究员。根据用户问题，给出 3 个可回测的策略候选。
 只输出 JSON：{"candidates":[{"name":"...","hypothesis":"...","factors":{"mom60":0.5,"mom20":0.25,"ma60":0.25},"portfolio":{"allow_short":false,"top_n":2,"rebalance":"M","target_vol":0.1},"rationale":"..."}]}
 约束：因子只能从 mom60/mom20/ma60 中选；rebalance 只能是 W 或 M；top_n 1-3；target_vol 0.05-0.2。
-不要输出代码，不要输出多余文字。"""
+全部用中文输出，不要输出代码，不要输出多余文字。"""
 
 CRITIC_PROMPT = """你是量化策略评审。输入是一次回测的指标 JSON，输出 JSON：
 {"verdict":"可信|存疑","issues":["..."],"suggestions":["..."]}
-必须检查：样本外是否衰减、是否跑赢等权基准、换手与成本、回撤。不要编造数字。"""
+必须检查：样本外是否衰减、是否跑赢等权基准、换手与成本、回撤。不要编造数字。全部用中文输出。"""
 
 
 def _prompt_hash(text: str) -> str:
@@ -131,7 +131,7 @@ class Orchestrator:
                 f"未跑赢等权基准：策略 Sharpe {full.get('sharpe')} vs 基准 {bench.get('sharpe')}"
             )
         if abs(full.get("sharpe", 0) - bench.get("sharpe", 0)) <= 0.15:
-            issues.append("与等权基准风险调整后收益接近，超额收益（alpha）不显著")
+            issues.append("与等权基准风险调整后收益接近，超额收益不显著")
         if metrics.get("turnover_annual", 0) > 12:
             issues.append(f"换手偏高：年化 {metrics.get('turnover_annual'):.1f} 倍，成本敏感")
         if full.get("max_drawdown", 0) < -0.25:
