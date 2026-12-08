@@ -90,7 +90,27 @@ def _render_panel() -> None:
 
     closes = pd.DataFrame({code: frame["close"] for code, frame in snapshot.items()}).tail(90)
     st.markdown("**近 90 个交易日走势（归一化）**")
-    st.line_chart(closes / closes.iloc[0], height=260)
+    import plotly.graph_objects as go  # lazy import
+
+    norm = closes / closes.iloc[0]
+    fig = go.Figure()
+    for code in norm.columns:
+        fig.add_trace(go.Scatter(x=norm.index, y=norm[code], name=code, mode="lines", line=dict(width=1.6)))
+    fig.update_layout(
+        template="streamlit",
+        height=300,
+        margin=dict(l=10, r=10, t=10, b=10),
+        legend=dict(orientation="h", y=-0.2),
+        yaxis_title="归一化",
+        xaxis=dict(
+            type="date",
+            range=[norm.index.min(), norm.index.max()],
+            fixedrange=False,
+            showgrid=False,
+        ),
+        hovermode="x unified",
+    )
+    st.plotly_chart(fig, use_container_width=True)
 
 
 def render() -> None:
