@@ -25,18 +25,21 @@ def ensure_demo_run() -> None:
 
 
 def app_password() -> str:
-    try:
-        value = st.secrets.get("APP_PASSWORD")
-    except Exception:  # noqa: BLE001 - no secrets file locally
-        value = None
-    return value or os.environ.get("APP_PASSWORD") or "demo-2026"
+    """Kept for backwards compatibility; the app no longer asks for a password."""
+    return ""
 
 
 def list_runs() -> list[Path]:
     runs_dir = ROOT / "runs"
     if not runs_dir.exists():
         return []
-    runs = [d for d in runs_dir.iterdir() if (d / "manifest.json").exists()]
+    runs = [
+        d
+        for d in runs_dir.iterdir()
+        if (d / "manifest.json").exists()
+        and (d / "spec.json").exists()
+        and (d / "ledger.jsonl").exists()
+    ]
     return sorted(runs, key=lambda p: p.name, reverse=True)
 
 
@@ -68,6 +71,7 @@ def render_live() -> None:
     if not rows:
         st.warning("实时行情返回为空，当前为快照模式")
         return
+    st.markdown("##### 实时行情")
     cols = st.columns(len(rows))
     for col, row in zip(cols, rows):
         change = row.get("change_pct")
