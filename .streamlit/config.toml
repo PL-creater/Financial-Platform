@@ -2,11 +2,11 @@
 developmentMode = false
 
 [theme]
-base = "light"
-primaryColor = "#0E7C66"
-backgroundColor = "#F6F8FC"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0B1220"
+base = "dark"
+primaryColor = "#10D9A0"
+backgroundColor = "#060B10"
+secondaryBackgroundColor = "#0C141B"
+textColor = "#E8F1F5"
 font = "sans serif"
 
 [server]
