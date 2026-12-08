@@ -1,0 +1,260 @@
+[
+  {
+    "product": "RB",
+    "rows": 1805,
+    "first": "2019-07-01",
+    "last": "2026-12-07",
+    "rolls": 23,
+    "zero_volume_days": 0,
+    "missing_business_days": 136,
+    "max_abs_daily_return": 0.076286,
+    "nan_rows": 0,
+    "checks": [
+      {
+        "product": "RB",
+        "check": "duplicate_dates",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "RB",
+        "check": "nan_ohlc_rows",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "RB",
+        "check": "zero_volume_days",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "RB",
+        "check": "abs_move_gt_15pct",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "RB",
+        "check": "high_below_low",
+        "value": 0,
+        "ok": true
+      }
+    ]
+  },
+  {
+    "product": "I",
+    "rows": 1805,
+    "first": "2019-07-01",
+    "last": "2026-12-07",
+    "rolls": 23,
+    "zero_volume_days": 0,
+    "missing_business_days": 136,
+    "max_abs_daily_return": 0.099807,
+    "nan_rows": 0,
+    "checks": [
+      {
+        "product": "I",
+        "check": "duplicate_dates",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "I",
+        "check": "nan_ohlc_rows",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "I",
+        "check": "zero_volume_days",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "I",
+        "check": "abs_move_gt_15pct",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "I",
+        "check": "high_below_low",
+        "value": 0,
+        "ok": true
+      }
+    ]
+  },
+  {
+    "product": "CU",
+    "rows": 1805,
+    "first": "2019-07-01",
+    "last": "2026-12-07",
+    "rolls": 88,
+    "zero_volume_days": 0,
+    "missing_business_days": 136,
+    "max_abs_daily_return": 0.066193,
+    "nan_rows": 0,
+    "checks": [
+      {
+        "product": "CU",
+        "check": "duplicate_dates",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "CU",
+        "check": "nan_ohlc_rows",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "CU",
+        "check": "zero_volume_days",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "CU",
+        "check": "abs_move_gt_15pct",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "CU",
+        "check": "high_below_low",
+        "value": 0,
+        "ok": true
+      }
+    ]
+  },
+  {
+    "product": "AL",
+    "rows": 1805,
+    "first": "2019-07-01",
+    "last": "2026-12-07",
+    "rolls": 90,
+    "zero_volume_days": 0,
+    "missing_business_days": 136,
+    "max_abs_daily_return": 0.062936,
+    "nan_rows": 0,
+    "checks": [
+      {
+        "product": "AL",
+        "check": "duplicate_dates",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "AL",
+        "check": "nan_ohlc_rows",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "AL",
+        "check": "zero_volume_days",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "AL",
+        "check": "abs_move_gt_15pct",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "AL",
+        "check": "high_below_low",
+        "value": 0,
+        "ok": true
+      }
+    ]
+  },
+  {
+    "product": "TA",
+    "rows": 1805,
+    "first": "2019-07-01",
+    "last": "2026-12-07",
+    "rolls": 23,
+    "zero_volume_days": 0,
+    "missing_business_days": 136,
+    "max_abs_daily_return": 0.084127,
+    "nan_rows": 0,
+    "checks": [
+      {
+        "product": "TA",
+        "check": "duplicate_dates",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "TA",
+        "check": "nan_ohlc_rows",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "TA",
+        "check": "zero_volume_days",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "TA",
+        "check": "abs_move_gt_15pct",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "TA",
+        "check": "high_below_low",
+        "value": 0,
+        "ok": true
+      }
+    ]
+  },
+  {
+    "product": "MA",
+    "rows": 1805,
+    "first": "2019-07-01",
+    "last": "2026-12-07",
+    "rolls": 25,
+    "zero_volume_days": 0,
+    "missing_business_days": 136,
+    "max_abs_daily_return": 0.121306,
+    "nan_rows": 0,
+    "checks": [
+      {
+        "product": "MA",
+        "check": "duplicate_dates",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "MA",
+        "check": "nan_ohlc_rows",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "MA",
+        "check": "zero_volume_days",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "MA",
+        "check": "abs_move_gt_15pct",
+        "value": 0,
+        "ok": true
+      },
+      {
+        "product": "MA",
+        "check": "high_below_low",
+        "value": 0,
+        "ok": true
+      }
+    ]
+  }
+]
