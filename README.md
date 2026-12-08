@@ -1,5 +1,7 @@
 # 工业品期货量化研究台
 
+在线访问：**https://web-production-e54f89d6.up.railway.app**（口令由部署者在 Railway 的 `APP_PASSWORD` 变量设置；未设置时为 `demo-2026`）
+
 金融工程课程作业原型：用 Agent 组织一次**可演示、可审计、可复现**的量化研究，不接实盘、不保证盈利。
 
 - 标的：6 个工业品期货（RB、I、CU、AL、TA、MA），日频，2019-07 至 2026-12。
