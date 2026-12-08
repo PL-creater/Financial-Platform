@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
 
 from ..audit.ledger import Ledger
@@ -21,6 +20,8 @@ def _load_curve(path: Path) -> pd.Series:
 
 
 def render(run_dir: Path) -> None:
+    import plotly.graph_objects as go  # lazy: keeps login page startup memory low
+
     metrics = load_json(run_dir / "metrics.json")
     spec = load_json(run_dir / "spec.json")
     diagnosis = load_json(run_dir / "diagnosis.json")
