@@ -11,7 +11,7 @@ sys.path.insert(0, str(BASE))
 
 import streamlit as st  # noqa: E402
 
-from qcl.ui import audit, common, research, results  # noqa: E402
+from qcl.ui import audit, common, monitor, research, results  # noqa: E402
 
 st.set_page_config(page_title="工业品量化研究台", page_icon="📈", layout="wide")
 
@@ -49,7 +49,7 @@ default_index = 0
 if last_run and Path(last_run).name in names:
     default_index = names.index(Path(last_run).name)
 
-view = st.sidebar.radio("页面", ["研究台", "结果", "审计"], key="view")
+view = st.sidebar.radio("页面", ["研究台", "盯盘", "结果", "审计"], key="view")
 selected = st.sidebar.selectbox("运行记录", names, index=default_index) if names else None
 st.sidebar.caption("数据：2019-07 至 2026-12-07 冻结快照 · 实时行情仅展示")
 
@@ -58,6 +58,8 @@ common.render_live()
 run_dir = common.ROOT / "runs" / selected if selected else None
 if view == "研究台":
     research.render()
+elif view == "盯盘":
+    monitor.render()
 elif view == "结果":
     if run_dir:
         results.render(run_dir)
