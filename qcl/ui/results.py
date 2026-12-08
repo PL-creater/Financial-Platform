@@ -29,14 +29,14 @@ def render(run_dir: Path) -> None:
     bench = _load_curve(run_dir / "benchmark.csv")
 
     st.subheader(spec.get("name", run_dir.name))
-    st.caption(f"run_id {run_dir.name}　｜　{spec['sample']['start']} 至 {spec['sample']['end']}")
+    st.caption(f"运行编号 {run_dir.name}　｜　{spec['sample']['start']} 至 {spec['sample']['end']}")
 
     cols = st.columns(6)
     cols[0].metric("年化收益", pct(metrics.get("cagr")))
     cols[1].metric("年化波动", pct(metrics.get("vol")))
-    cols[2].metric("Sharpe", num(metrics.get("sharpe")))
+    cols[2].metric("夏普比率", num(metrics.get("sharpe")))
     cols[3].metric("最大回撤", pct(metrics.get("max_drawdown")))
-    cols[4].metric("样本外 Sharpe", num(metrics.get("out_of_sample", {}).get("sharpe")))
+    cols[4].metric("样本外夏普", num(metrics.get("out_of_sample", {}).get("sharpe")))
     cols[5].metric("年化换手", f"{metrics.get('turnover_annual', 0):.1f}x")
 
     fig = go.Figure()
@@ -116,17 +116,17 @@ def render(run_dir: Path) -> None:
         nt = diag["null_test"]
         grid = diag["parameter_grid"]
         cols = st.columns(3)
-        cols[0].metric("真实 Sharpe", num(nt["actual_sharpe"]))
+        cols[0].metric("真实夏普", num(nt["actual_sharpe"]))
         cols[1].metric("打乱后均值", num(nt["null_mean"]))
         cols[2].metric("p 值", num(nt["p_value"]))
         st.caption(
-            "p 值 = 打乱后的 Sharpe 超过真实值的比例；p 越大，越说明这点收益可能只是运气。"
+            "p 值 = 打乱后的夏普超过真实值的比例；p 越大，越说明这点收益可能只是运气。"
         )
         fig_null = go.Figure(go.Histogram(x=nt["sharpes"], nbinsx=12, marker_color="#95a5a6"))
         fig_null.add_vline(x=nt["actual_sharpe"], line_color="#c0392b", line_width=2)
         fig_null.update_layout(
             template="streamlit",
-            title=dict(text="Null test：打乱信号后的 Sharpe 分布", font=dict(size=15)),
+            title=dict(text="随机化检验：打乱信号后的夏普分布", font=dict(size=15)),
             height=270,
             margin=dict(l=10, r=10, t=48, b=10),
             xaxis_title="打乱信号后的 Sharpe",
@@ -150,7 +150,7 @@ def render(run_dir: Path) -> None:
         )
         fig_grid.update_layout(
             template="streamlit",
-            title=dict(text="参数敏感性：回看期 × 持仓数（Sharpe）", font=dict(size=15)),
+            title=dict(text="参数敏感性：回看期 × 持仓数（夏普）", font=dict(size=15)),
             height=280,
             margin=dict(l=10, r=10, t=48, b=10),
             xaxis_title="持仓数",
