@@ -49,7 +49,7 @@ def build_report(run_id: str, spec: dict, metrics: dict, diagnosis: dict, manife
         "|---|---|---|---|---|",
         f"| 年化收益 | {_pct(full.get('cagr'))} | {_pct(ins.get('cagr'))} | {_pct(oos.get('cagr'))} | {_pct(bench.get('cagr'))} |",
         f"| 年化波动 | {_pct(full.get('vol'))} | {_pct(ins.get('vol'))} | {_pct(oos.get('vol'))} | {_pct(bench.get('vol'))} |",
-        f"| Sharpe | {full.get('sharpe')} | {ins.get('sharpe')} | {oos.get('sharpe')} | {bench.get('sharpe')} |",
+        f"| 夏普比率 | {full.get('sharpe')} | {ins.get('sharpe')} | {oos.get('sharpe')} | {bench.get('sharpe')} |",
         f"| 最大回撤 | {_pct(full.get('max_drawdown'))} | {_pct(ins.get('max_drawdown'))} | {_pct(oos.get('max_drawdown'))} | {_pct(bench.get('max_drawdown'))} |",
         "",
         f"年化换手：{metrics.get('turnover_annual', 0):.1f} 倍；平均总仓位：{_pct(metrics.get('avg_gross'))}。",
