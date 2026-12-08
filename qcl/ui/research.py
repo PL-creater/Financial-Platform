@@ -12,6 +12,10 @@ from ..agent.spec import validate_spec
 from .common import ROOT, pct
 
 
+def mode_cn(mode: str) -> str:
+    return {"offline": "离线（规则版）", "live": "实时模型", "offline_fallback": "离线（模型回退）"}.get(mode, mode)
+
+
 def _summary(spec: dict) -> str:
     p = spec.get("portfolio", {})
     return (
@@ -22,7 +26,7 @@ def _summary(spec: dict) -> str:
 
 def render() -> None:
     st.subheader("研究台")
-    st.caption("Agent 只能产出结构化 spec 并调用白名单工具；你不点“批准”，它不会跑回测。")
+    st.caption("智能体只能产出结构化的策略规格并调用白名单工具；你不点“批准”，它不会跑回测。")
 
     state = st.session_state.get("agent_state")
     if state is None:
@@ -32,15 +36,15 @@ def render() -> None:
             height=80,
         )
         col1, col2 = st.columns([1, 3])
-        offline = col1.toggle("离线模式（不调用 LLM）", value=False)
-        if col2.button("让 Agent 生成候选", type="primary"):
-            with st.spinner("Agent 正在提出假设..."):
+        offline = col1.toggle("离线模式（不调用大模型）", value=False)
+        if col2.button("让智能体生成候选", type="primary"):
+            with st.spinner("智能体正在提出假设..."):
                 orch = Orchestrator(ROOT, question, offline=offline)
                 st.session_state.agent_state = orch.start()
             st.rerun()
         return
 
-    st.info(f"研究问题：{state['question']}　｜　Agent 模式：{state['meta']['mode']}")
+    st.info(f"研究问题：{state['question']}　｜　智能体模式：{mode_cn(state['meta']['mode'])}")
     candidates = state["candidates"]
     labels = [f"{i + 1}. {c['name']}" for i, c in enumerate(candidates)]
     picked = st.radio("候选策略", labels, horizontal=False)
@@ -51,7 +55,7 @@ def render() -> None:
     st.caption(_summary(spec))
 
     edited = st.text_area(
-        "spec（可直接改，改完必须重新校验）",
+        "策略规格（可直接改，改完必须重新校验）",
         json.dumps({k: v for k, v in spec.items() if k != "rationale"}, ensure_ascii=False, indent=2),
         height=300,
     )
