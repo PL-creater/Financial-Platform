@@ -1,0 +1,22 @@
+{
+  "built_at": "2026-12-07T15:49:36.463916+00:00",
+  "products": [
+    "RB",
+    "I",
+    "CU",
+    "AL",
+    "TA",
+    "MA"
+  ],
+  "files": {
+    "RB.csv.gz": "31f1ce4af3dc4975b9c8e89dd483978dd745627f7f4b96b3f943cb4d44152189",
+    "I.csv.gz": "ea04ac097505c25a617ea98e01911767be340598e4e8e7453fa3c770caf58197",
+    "CU.csv.gz": "1bb335de22a3211b32278a4ba44463a3b189fa441fa401a2429c9e556228bad3",
+    "AL.csv.gz": "ee2b7fbb742f8ddca2dfaa7af5eb90a02769ec48d2f825d8c2aa6f70b7e9ad33",
+    "TA.csv.gz": "583bcd061ac21e71e6af5836be067237eae2951e6179043342acf4b3cb9aa880",
+    "MA.csv.gz": "aa19a21eeb0b6232290669f5baddc91a856b9d0cba397ba19d3a821e1fdf2951",
+    "rolls.csv": "f33ab896401014c617dfa4cd2e56be786a3eb07a9743717f3d8876294ba46160",
+    "quality.json": "fba8e9a4afb7733fb059e91cdfd1077c4688b1fc0b8f47c83041149359e74156"
+  },
+  "snapshot_sha256": "136fd423d923f8bc24e4f779b736e4193f9fd537c8c96e93dbd6ca6b12447e49"
+}
