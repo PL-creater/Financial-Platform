@@ -1,0 +1,98 @@
+[
+  {
+    "spec_version": 1,
+    "name": "工业品动量（只做多，月频）",
+    "hypothesis": "月频调仓、只做多，能避开空头腿的拖累，同时保留趋势收益。",
+    "universe": [
+      "RB",
+      "I",
+      "CU",
+      "AL",
+      "TA",
+      "MA"
+    ],
+    "factors": {
+      "mom60": 0.5,
+      "mom20": 0.25,
+      "ma60": 0.25
+    },
+    "portfolio": {
+      "allow_short": false,
+      "top_n": 2,
+      "rebalance": "M",
+      "target_vol": 0.1,
+      "max_gross": 2.0,
+      "max_weight": 0.6
+    },
+    "sample": {
+      "start": "2019-07-01",
+      "end": "2026-12-31",
+      "is_end": "2023-12-31"
+    },
+    "rationale": "月频调仓、只做多，能避开空头腿的拖累，同时保留趋势收益。"
+  },
+  {
+    "spec_version": 1,
+    "name": "工业品动量（多空对称，月频）",
+    "hypothesis": "截面动量在多空两端都应有效，做空弱势品种可对冲板块 beta。",
+    "universe": [
+      "RB",
+      "I",
+      "CU",
+      "AL",
+      "TA",
+      "MA"
+    ],
+    "factors": {
+      "mom60": 0.5,
+      "mom20": 0.25,
+      "ma60": 0.25
+    },
+    "portfolio": {
+      "allow_short": true,
+      "top_n": 2,
+      "rebalance": "M",
+      "target_vol": 0.1,
+      "max_gross": 2.0,
+      "max_weight": 0.6
+    },
+    "sample": {
+      "start": "2019-07-01",
+      "end": "2026-12-31",
+      "is_end": "2023-12-31"
+    },
+    "rationale": "截面动量在多空两端都应有效，做空弱势品种可对冲板块 beta。"
+  },
+  {
+    "spec_version": 1,
+    "name": "工业品动量（只做多，周频）",
+    "hypothesis": "周频更快捕捉趋势切换，但换手与成本更高。",
+    "universe": [
+      "RB",
+      "I",
+      "CU",
+      "AL",
+      "TA",
+      "MA"
+    ],
+    "factors": {
+      "mom60": 0.5,
+      "mom20": 0.25,
+      "ma60": 0.25
+    },
+    "portfolio": {
+      "allow_short": false,
+      "top_n": 2,
+      "rebalance": "W",
+      "target_vol": 0.1,
+      "max_gross": 2.0,
+      "max_weight": 0.6
+    },
+    "sample": {
+      "start": "2019-07-01",
+      "end": "2026-12-31",
+      "is_end": "2023-12-31"
+    },
+    "rationale": "周频更快捕捉趋势切换，但换手与成本更高。"
+  }
+]
