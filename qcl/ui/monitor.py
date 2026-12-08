@@ -127,7 +127,7 @@ def _render_panel() -> None:
             go.Scatter(
                 x=bars.index,
                 y=bars["close"].rolling(window).mean(),
-                name=f"MA{window}",
+                name=f"{window} 日均线",
                 mode="lines",
                 line=dict(width=1.2, color=color),
             ),
