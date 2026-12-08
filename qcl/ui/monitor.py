@@ -89,7 +89,6 @@ def _render_panel() -> None:
         st.caption("数据不足，无法计算。")
 
     closes = pd.DataFrame({code: frame["close"] for code, frame in snapshot.items()}).tail(90)
-    st.markdown("**近 90 个交易日走势（归一化）**")
     import plotly.graph_objects as go  # lazy import
 
     norm = closes / closes.iloc[0]
@@ -98,8 +97,9 @@ def _render_panel() -> None:
         fig.add_trace(go.Scatter(x=norm.index, y=norm[code], name=code, mode="lines", line=dict(width=1.6)))
     fig.update_layout(
         template="streamlit",
-        height=300,
-        margin=dict(l=10, r=10, t=10, b=10),
+        title=dict(text="近 90 个交易日走势（归一化，起点 = 1）", font=dict(size=15)),
+        height=330,
+        margin=dict(l=10, r=10, t=50, b=10),
         legend=dict(orientation="h", y=-0.2),
         yaxis_title="归一化",
         xaxis=dict(
