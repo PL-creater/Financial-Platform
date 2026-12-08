@@ -31,7 +31,7 @@ html, body, [class*="css"] {
 }
 
 [data-testid="stHeader"] { background: transparent; }
-#MainMenu, footer { visibility: hidden; }
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
 
 .block-container {
   max-width: 1180px;
