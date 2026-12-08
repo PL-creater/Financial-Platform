@@ -45,12 +45,24 @@ def render(run_dir: Path) -> None:
     split = pd.Timestamp(spec["sample"]["is_end"])
     fig.add_vrect(x0=equity.index[0], x1=split, fillcolor="grey", opacity=0.08, line_width=0)
     fig.add_annotation(x=split, y=1.02, yref="paper", text="样本外 →", showarrow=False, font=dict(size=11))
-    fig.update_layout(template="plotly_white", height=380, margin=dict(l=10, r=10, t=30, b=10), legend=dict(orientation="h"))
+    fig.update_layout(
+        template="streamlit",
+        title=dict(text="净值曲线：策略 vs 等权基准", font=dict(size=15)),
+        height=410,
+        margin=dict(l=10, r=10, t=52, b=10),
+        legend=dict(orientation="h"),
+    )
     st.plotly_chart(fig, use_container_width=True)
 
     dd = equity / equity.cummax() - 1.0
     fig_dd = go.Figure(go.Scatter(x=dd.index, y=dd, fill="tozeroy", line=dict(color="#e67e22", width=1)))
-    fig_dd.update_layout(template="plotly_white", height=200, margin=dict(l=10, r=10, t=10, b=10), yaxis_tickformat=".0%")
+    fig_dd.update_layout(
+        template="streamlit",
+        title=dict(text="回撤", font=dict(size=15)),
+        height=250,
+        margin=dict(l=10, r=10, t=48, b=10),
+        yaxis_tickformat=".0%",
+    )
     st.plotly_chart(fig_dd, use_container_width=True)
 
     yearly = metrics.get("yearly", {})
@@ -61,7 +73,13 @@ def render(run_dir: Path) -> None:
             marker_color=["#27ae60" if v >= 0 else "#c0392b" for v in yearly.values()],
         )
     )
-    fig_y.update_layout(template="plotly_white", height=240, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="%")
+    fig_y.update_layout(
+        template="streamlit",
+        title=dict(text="分年收益", font=dict(size=15)),
+        height=270,
+        margin=dict(l=10, r=10, t=48, b=10),
+        yaxis_title="%",
+    )
     st.plotly_chart(fig_y, use_container_width=True)
 
     verdict = diagnosis.get("verdict", "-")
@@ -107,9 +125,10 @@ def render(run_dir: Path) -> None:
         fig_null = go.Figure(go.Histogram(x=nt["sharpes"], nbinsx=12, marker_color="#95a5a6"))
         fig_null.add_vline(x=nt["actual_sharpe"], line_color="#c0392b", line_width=2)
         fig_null.update_layout(
-            template="plotly_white",
-            height=220,
-            margin=dict(l=10, r=10, t=10, b=10),
+            template="streamlit",
+            title=dict(text="Null test：打乱信号后的 Sharpe 分布", font=dict(size=15)),
+            height=270,
+            margin=dict(l=10, r=10, t=48, b=10),
             xaxis_title="打乱信号后的 Sharpe",
         )
         st.plotly_chart(fig_null, use_container_width=True)
@@ -130,9 +149,10 @@ def render(run_dir: Path) -> None:
             )
         )
         fig_grid.update_layout(
-            template="plotly_white",
-            height=240,
-            margin=dict(l=10, r=10, t=10, b=10),
+            template="streamlit",
+            title=dict(text="参数敏感性：回看期 × 持仓数（Sharpe）", font=dict(size=15)),
+            height=280,
+            margin=dict(l=10, r=10, t=48, b=10),
             xaxis_title="持仓数",
             yaxis_title="动量回看期",
         )
