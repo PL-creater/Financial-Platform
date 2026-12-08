@@ -89,7 +89,75 @@ def _render_panel() -> None:
         st.caption("数据不足，无法计算。")
 
     closes = pd.DataFrame({code: frame["close"] for code, frame in snapshot.items()}).tail(90)
+
+    st.markdown("**价格走势**")
+    codes = list(snapshot)
+    default_code = codes.index(table["code"].iloc[0]) if not table.empty else 0
+    picked = st.selectbox("品种", codes, index=default_code)
+    bars = snapshot[picked].tail(90)
+
     import plotly.graph_objects as go  # lazy import
+    from plotly.subplots import make_subplots
+
+    fig_k = make_subplots(
+        rows=2,
+        cols=1,
+        shared_xaxes=True,
+        row_heights=[0.76, 0.24],
+        vertical_spacing=0.03,
+    )
+    fig_k.add_trace(
+        go.Candlestick(
+            x=bars.index,
+            open=bars["open"],
+            high=bars["high"],
+            low=bars["low"],
+            close=bars["close"],
+            name="K 线",
+            increasing_line_color="#F6465D",
+            increasing_fillcolor="#F6465D",
+            decreasing_line_color="#0ECB81",
+            decreasing_fillcolor="#0ECB81",
+        ),
+        row=1,
+        col=1,
+    )
+    for window, color in ((5, "#F5C542"), (10, "#4C8DFF"), (20, "#B57BFF")):
+        fig_k.add_trace(
+            go.Scatter(
+                x=bars.index,
+                y=bars["close"].rolling(window).mean(),
+                name=f"MA{window}",
+                mode="lines",
+                line=dict(width=1.2, color=color),
+            ),
+            row=1,
+            col=1,
+        )
+    up = bars["close"] >= bars["open"]
+    fig_k.add_trace(
+        go.Bar(
+            x=bars.index,
+            y=bars["volume"],
+            name="成交量",
+            marker_color=["#F6465D" if flag else "#0ECB81" for flag in up],
+            opacity=0.55,
+        ),
+        row=2,
+        col=1,
+    )
+    fig_k.update_layout(
+        template="streamlit",
+        title=dict(text=f"{picked} · 日 K（近 90 个交易日）", font=dict(size=15)),
+        height=460,
+        margin=dict(l=10, r=10, t=50, b=10),
+        xaxis_rangeslider_visible=False,
+        legend=dict(orientation="h", y=1.02, x=0),
+        bargap=0.2,
+    )
+    fig_k.update_yaxes(title_text="价格", row=1, col=1)
+    fig_k.update_yaxes(title_text="成交量", row=2, col=1)
+    st.plotly_chart(fig_k, use_container_width=True)
 
     norm = closes / closes.iloc[0]
     fig = go.Figure()
