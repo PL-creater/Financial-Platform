@@ -1,0 +1,43 @@
+{
+  "run_id": "20261208-004429-c6372c",
+  "created_at": "2026-12-07T16:44:30.109259+00:00",
+  "spec_sha256": "b3ab52a7f71beb9b721295099ef61bfce9c220155d9ffad13a08a2e3bdd0c72e",
+  "data_snapshot_sha256": "136fd423d923f8bc24e4f779b736e4193f9fd537c8c96e93dbd6ca6b12447e49",
+  "roll_ledger_sha256": "f33ab896401014c617dfa4cd2e56be786a3eb07a9743717f3d8876294ba46160",
+  "python": "3.12.14",
+  "platform": "win32",
+  "code_sha256": {
+    "qcl\\__init__.py": "500903b31ec74cfa6d4a19d3f8f5f53c0ee43911d51d50c472760415d857d6a2",
+    "qcl\\agent\\__init__.py": "f7f7c6f3b00b39a80ae17d4748cae94a03c975f849854509e66759220f543273",
+    "qcl\\agent\\llm.py": "03b6d390caba9544646864e17d99850689e26ae94b820d0936fd9ebca6c27963",
+    "qcl\\agent\\orchestrator.py": "940b037e3d207f1608b89cf05cf8f863dc484d396de4f731f3bf62bf959342d3",
+    "qcl\\agent\\spec.py": "5bd658f8ec43463e9b8e72a53ce2a1f1a2ee2f560b7e72d052c4a3bf4e17f688",
+    "qcl\\agent\\tools.py": "fcc2b6c21fac4c34ea5dc2df64bad2213e87c8d595439c334b1437bc32198766",
+    "qcl\\audit\\__init__.py": "67585eed063bb20a32993e946c063baf14a28f683967b730e09afd22370637d8",
+    "qcl\\audit\\ledger.py": "c01ea9c342fc111bf6a4e21b1239f684e444dfc1226fc660aac30d1e0b325faf",
+    "qcl\\audit\\manifest.py": "6227bd0b87032eb6e654945e43921737686d6b27841a7371bc2f5128404af1b2",
+    "qcl\\audit\\replay.py": "29b0e1d95c148afd7f2055a27fe34e45c1abb0f05e4cb76673e4fb228c5534b5",
+    "qcl\\backtest.py": "abc9c14e7f9a634875ed74005ed0237d6d2878c983ac95bb6b8d0b2759d6dc4d",
+    "qcl\\data\\__init__.py": "808c86288516423425c6b5f403497b6c057532acddc60e58782ceadbde438a37",
+    "qcl\\data\\build.py": "fd96c659a52a9fbe9fe7a45f00b98f0c92551bce8028918574b683d5d9a78581",
+    "qcl\\data\\live.py": "6f20ab81a4b48ffca27e7f1b6e861963ce76f757a33b1ab1974ba640b4793014",
+    "qcl\\data\\quality.py": "b4b9fc1bc7144e6d5bf50dff2d6b0963890515bfd3c006117550120234727a4e",
+    "qcl\\data\\sina.py": "2f6f76d4c863d321b56987434907f23bee6ad6951e370ef03a5cb33cfb54fd4b",
+    "qcl\\factors.py": "5d22cdf676352dfa6530ebf737e740a8104c9a54fdfa038c354471e9b8c683b9",
+    "qcl\\products.py": "ecbd0d241b70ab540a56a90846358b8506c14394c5baebed66645f8a20c1837f",
+    "qcl\\report\\__init__.py": "cb9e161a06989d47856913c48012e2e78aca2f7bc034bdb0e1a1b59aaa243e03",
+    "qcl\\report\\builder.py": "4eef0529b35d5733659c74daf35f41dcf0e227a4916ecdb0745809ee0925f4db",
+    "qcl\\ui\\__init__.py": "a1aa18e86e0bd9aa87b2dc4f0ea546f3d95783dda91d097ca3a3d835918704e1",
+    "qcl\\ui\\audit.py": "7dcef8b56ef3efe53e5c56353edc7243ad60609d88b5ac283d9ff977d4a6d013",
+    "qcl\\ui\\common.py": "ca1dfd0fe1096ca94220b909d8e35ce86148cd3dbb35556421b25c4a63a938a9",
+    "qcl\\ui\\research.py": "f331858a7297720829e9a672440e0bbdc348394afb69314172463b5e737c8e41",
+    "qcl\\ui\\results.py": "138fe6f41f35dab7a61ba1543fcae0a141c9e25c6feaa9e2ad6744b308628733"
+  },
+  "agent": {
+    "mode": "offline_fallback",
+    "model": null
+  },
+  "seed": 0,
+  "question": "工业品期货的动量效应在月频上是否仍然有效？",
+  "duration_ms": 1020
+}
