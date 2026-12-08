@@ -1,0 +1,5 @@
+{
+  "mode": "offline_fallback",
+  "model": null,
+  "error": "no LLM API key configured"
+}
