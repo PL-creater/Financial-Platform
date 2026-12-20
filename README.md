@@ -1,6 +1,9 @@
 # 工业品期货量化研究台
 
-在线访问：**https://web-production-e54f89d6.up.railway.app**（无需登录密码）
+在线访问（主）：**https://financial-platform-2.onrender.com**
+备用：https://web-production-e54f89d6.up.railway.app （Railway 试用约至 2027-01-07）
+
+Render 免费实例空闲会休眠，首次打开需等 30–60 秒唤醒；无需登录密码。
 
 金融工程课程作业原型：用 Agent 组织一次**可演示、可审计、可复现**的量化研究，不接实盘、不保证盈利。
 
