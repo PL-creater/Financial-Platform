@@ -30,6 +30,9 @@ theme.brand(is_market_open())
 theme.hero()
 common.render_live()
 
+if "_switch_to" in st.session_state:
+    st.session_state["view"] = st.session_state.pop("_switch_to")
+
 if hasattr(st, "segmented_control"):
     view = st.segmented_control(
         "页面", PAGES, default="研究台", label_visibility="collapsed", key="view"
